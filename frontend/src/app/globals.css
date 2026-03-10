@@ -3,25 +3,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #11120D;
-  --bg-secondary: #171813;
-  --bg-card: #14150F;
-  --bg-card-hover: #1c1d15;
-  --text-primary: #FFFBF4;
-  --text-secondary: #D8CFBC;
-  --text-muted: #565449;
-  --accent-blue: #D8CFBC;
-  --accent-blue-light: #FFFBF4;
-  --accent-purple: #D8CFBC;
-  --accent-cyan: #D8CFBC;
-  --accent-green: #10b981;
+  /* Canonical theme variables (provided) */
+  --text: #0d0e12;
+  --background: #f6f6f8;
+  --primary: #6c7b93;
+  --secondary: #aeaac0;
+  --accent: #948aa8;
+
+  /* Derived tokens for existing styles (map to canonical vars) */
+  --bg-primary: var(--background);
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0eef3;
+  --text-primary: var(--text);
+  --text-secondary: var(--primary);
+  --text-muted: var(--secondary);
+  --accent-blue: var(--primary);
+  --accent-blue-light: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-cyan: var(--primary);
+  --accent-green: #16a34a; /* keep success color */
   --accent-orange: #f59e0b;
   --accent-red: #ef4444;
-  --border-color: #565449;
-  --border-hover: #D8CFBC;
-  --gradient-primary: linear-gradient(135deg, #565449 0%, #11120D 100%);
-  --gradient-accent: linear-gradient(135deg, #D8CFBC 0%, #565449 100%);
-  --shadow-glow: 0 0 40px rgba(216, 207, 188, 0.15);
+  --border-color: #e6e3ea;
+  --border-hover: var(--primary);
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  --shadow-glow: 0 0 40px rgba(148, 138, 168, 0.08);
 }
 
 * {
@@ -152,7 +160,7 @@ body {
 /* ─── Buttons ─── */
 .btn-primary {
   background: var(--gradient-primary);
-  color: var(--text-primary);
+  color: white;
   padding: 12px 28px;
   border-radius: 10px;
   font-weight: 600;
@@ -190,6 +198,64 @@ body {
 .btn-secondary:hover {
   border-color: var(--border-hover);
   background: rgba(216, 207, 188, 0.1);
+}
+
+/* Accessible focus states */
+button:focus,
+a:focus,
+.input-field:focus {
+  outline: none;
+}
+
+/* Use focus-visible to show keyboard focus only when appropriate */
+:where(button, a):focus-visible {
+  box-shadow: 0 0 0 3px rgba(149, 138, 169, 0.18);
+  border-radius: 8px;
+}
+
+/* Responsive nav helpers */
+.desktop-nav {
+  display: flex;
+}
+
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav { display: none; }
+  .mobile-toggle { display: inline-flex; align-items: center; }
+}
+
+/* Mobile menu panel */
+.mobile-menu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 60;
+  padding: 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-menu a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 10px 8px;
+  border-radius: 8px;
+}
+
+.mobile-menu a.active {
+  color: var(--text-primary);
+  background: rgba(149,138,168,0.06);
 }
 
 /* ─── Cards ─── */

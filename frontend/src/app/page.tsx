@@ -9,26 +9,7 @@ export default function LandingPage() {
 
   return (
     <div style={{ minHeight: '100vh' }}>
-      {/* ─── Navigation ─── */}
-      <nav style={{
-        position: 'fixed', top: 0, width: '100%', zIndex: 50,
-        background: 'rgba(17, 18, 13, 0.8)', backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid var(--border-color)',
-      }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-            <Shield size={28} color="#D8CFBC" />
-            <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)' }}>Reg<span className="gradient-text">Sentry</span></span>
-          </Link>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 32 }} className="desktop-nav">
-            <Link href="/about" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500, transition: 'color 0.2s' }}>About</Link>
-            <Link href="/pricing" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>Pricing</Link>
-            <Link href="/login" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>Login</Link>
-            <Link href="/signup" className="btn-primary" style={{ padding: '10px 24px', fontSize: 14 }}>Start Free Trial</Link>
-          </div>
-        </div>
-      </nav>
+  {/* Navigation is provided globally by TopNav in RootLayout */}
 
       {/* ─── Hero ─── */}
       <section style={{ paddingTop: 160, paddingBottom: 100, textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
@@ -36,11 +17,11 @@ export default function LandingPage() {
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 600, height: 600, background: 'radial-gradient(circle, rgba(216,207,188,0.12) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 24px', position: 'relative' }} className="animate-fade-in">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 20px', background: 'rgba(216,207,188,0.1)', borderRadius: 30, border: '1px solid rgba(216,207,188,0.2)', marginBottom: 32, fontSize: 13, color: 'var(--accent-blue-light)', fontWeight: 500 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 20px', background: 'rgba(216,207,188,0.1)', borderRadius: 30, border: '1px solid rgba(216,207,188,0.2)', marginBottom: 40, marginTop: 120, fontSize: 13, color: 'var(--accent-blue-light)', fontWeight: 500 }}>
             <Zap size={14} /> Now in Public Beta — 30 Days Free
           </div>
 
-          <h1 style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1, marginBottom: 24, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1, marginBottom: 40, letterSpacing: '-0.02em' }}>
             Never Miss a{' '}
             <span className="gradient-text">Regulatory Change</span>
             {' '}Again
@@ -65,7 +46,7 @@ export default function LandingPage() {
       {/* ─── Feature Grid ─── */}
       <section style={{ padding: '80px 24px', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }} className="animate-slide-up">
-          <h2 style={{ fontSize: 36, fontWeight: 700, marginBottom: 16 }}>
+          <h2 style={{ fontSize: 36, fontWeight: 700, marginBottom: 16 , marginTop: 42 }}>
             Everything You Need for <span className="gradient-text">Compliance Intelligence</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: 18, maxWidth: 600, margin: '0 auto' }}>

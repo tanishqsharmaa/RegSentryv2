@@ -4,20 +4,7 @@ import { Shield, Target, Layers, Globe, Lock, ArrowRight, CheckCircle } from 'lu
 export default function AboutPage() {
     return (
         <div style={{ minHeight: '100vh' }}>
-            {/* Nav */}
-            <nav style={{ position: 'fixed', top: 0, width: '100%', zIndex: 50, background: 'rgba(17,18,13,0.8)', backdropFilter: 'blur(20px)', borderBottom: '1px solid var(--border-color)' }}>
-                <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
-                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-                        <Shield size={28} color="#D8CFBC" />
-                        <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)' }}>Reg<span style={{ background: 'linear-gradient(135deg, #565449, #11120D)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Sentry</span></span>
-                    </Link>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-                        <Link href="/pricing" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>Pricing</Link>
-                        <Link href="/login" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>Login</Link>
-                        <Link href="/signup" style={{ background: 'linear-gradient(135deg, #565449, #11120D)', color: 'white', padding: '10px 24px', borderRadius: 10, textDecoration: 'none', fontWeight: 600, fontSize: 14 }}>Start Free Trial</Link>
-                    </div>
-                </div>
-            </nav>
+            {/* Navigation is provided globally by TopNav in RootLayout */}
 
             {/* Hero */}
             <section style={{ paddingTop: 140, paddingBottom: 80, textAlign: 'center', padding: '140px 24px 80px' }}>
